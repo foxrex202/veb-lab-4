@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна №4 - Варіант 16</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div id="student-display">Студент: Невідомий | Група: Невідома</div>
+            <div class="topic">ВАРІАНТ 16: ОСНОВИ JAVASCRIPT</div>
+        </div>
+    </header>
+
+    <main>
+        <section id="login-section" class="card">
+            <h2>Вхід у систему тестування</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>ПІБ Студента:</label>
+                    <input type="text" id="username" required minlength="3" placeholder="Іванов Іван">
+                </div>
+                <div class="form-group">
+                    <label>Група:</label>
+                    <input type="text" id="group" required pattern="[А-Яа-яІіЇїЄєA-Za-z0-9-]+" placeholder="КН-21">
+                </div>
+                <div class="form-group">
+                    <label>Рівень складності:</label>
+                    <select id="level-select">
+                        <option value="easy">Початковий</option>
+                        <option value="medium">Середній</option>
+                        <option value="hard">Складний</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary">Почати тест</button>
+            </form>
+        </section>
+
+        <section id="quiz-section" class="card hidden">
+            <div class="quiz-status">
+                <span>Питання: <b id="q-current">1</b>/<span id="q-total">10</span></span>
+                <span>Час: <span id="timer">00:00</span></span>
+            </div>
+            
+            <div id="question-container"></div>
+
+            <div class="controls">
+                <button id="next-btn" class="btn primary">Наступне питання</button>
+            </div>
+        </section>
+
+        <section id="result-section" class="card hidden">
+            <h2>Тест завершено!</h2>
+            <p id="result-message"></p>
+            <div class="score-box">
+                <span id="score-value">0</span> балів
+            </div>
+            <button id="restart-btn" class="btn secondary">Спробувати ще раз</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
